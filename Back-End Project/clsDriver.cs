@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Data;
 using Database_Project;
 
 namespace Back_End_Project
@@ -15,7 +16,7 @@ namespace Back_End_Project
             return clsDBDriver.AddNewDriver(personID, createdByUserID);
         }
 
-        // NEW: Find driver by Person ID
+        // Find driver by Person ID
         public static clsDriver FindByPersonID(int personID)
         {
             int driverID = 0;
@@ -36,7 +37,7 @@ namespace Back_End_Project
             return null;
         }
 
-        // NEW: Find driver by Driver ID
+        // Find driver by Driver ID
         public static clsDriver FindByID(int driverID)
         {
             int personID = 0;
@@ -55,6 +56,18 @@ namespace Back_End_Project
             }
 
             return null;
+        }
+
+        // Get all drivers as DataTable
+        public static DataTable GetAllDrivers()
+        {
+            return clsDBDriver.GetAllDrivers();
+        }
+
+        // Delete driver by ID
+        public static bool DeleteDriver(int driverID)
+        {
+            return clsDBDriver.DeleteDriver(driverID);
         }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Data;
 using System.Data.SqlClient;
 
 namespace Database_Project
@@ -42,7 +43,7 @@ namespace Database_Project
             return newDriverID;
         }
 
-        // NEW: Find driver by Person ID
+        // Find driver by Person ID
         public static bool FindByPersonID(int personID, ref int driverID, ref int createdByUserID, ref DateTime createdDate)
         {
             bool isFound = false;
@@ -83,7 +84,7 @@ namespace Database_Project
             return isFound;
         }
 
-        // NEW: Find driver by Driver ID
+        // Find driver by Driver ID
         public static bool FindByID(int driverID, ref int personID, ref int createdByUserID, ref DateTime createdDate)
         {
             bool isFound = false;
@@ -122,6 +123,68 @@ namespace Database_Project
             }
 
             return isFound;
+        }
+
+        // Get all drivers as DataTable
+        public static DataTable GetAllDrivers()
+        {
+            DataTable dt = new DataTable();
+
+            string query = @"
+                SELECT DriverID, PersonID, CreatedByUserID, CreatedDate
+                FROM Drivers
+                ORDER BY DriverID;";
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(clsConnectionString.GetConnectionString))
+                {
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        connection.Open();
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            dt.Load(reader);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error getting all drivers: " + ex.Message);
+            }
+
+            return dt;
+        }
+
+        // Delete driver by ID
+        public static bool DeleteDriver(int driverID)
+        {
+            int rowsAffected = 0;
+
+            string query = @"
+                DELETE FROM Drivers
+                WHERE DriverID = @DriverID;";
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(clsConnectionString.GetConnectionString))
+                {
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@DriverID", driverID);
+
+                        connection.Open();
+                        rowsAffected = command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error deleting driver: " + ex.Message);
+            }
+
+            return rowsAffected > 0;
         }
     }
 }

@@ -45,6 +45,140 @@ namespace Front_End_Project
             ApplyDarkTheme();
             SetupContextMenu();
             SetupApplicationsMenu();
+            SetupCenterLogo(); // NEW: Add center logo
+        }
+
+        // ========== NEW: CENTER LOGO & TEXT ==========
+        private void SetupCenterLogo()
+        {
+            // Clear existing content
+            panelContent.Controls.Clear();
+
+            // Create a Panel to center everything
+            Panel centerPanel = new Panel();
+            centerPanel.Size = new Size(400, 400);
+            centerPanel.Location = new Point(
+                (panelContent.Width - centerPanel.Width) / 2,
+                (panelContent.Height - centerPanel.Height) / 2
+            );
+            centerPanel.BackColor = Color.Transparent;
+            centerPanel.Anchor = AnchorStyles.None;
+
+            // Create the big DVLD logo (128x128)
+            PictureBox picLogo = new PictureBox();
+            picLogo.Size = new Size(128, 128);
+            picLogo.Location = new Point((centerPanel.Width - 128) / 2, 80);
+            picLogo.Image = CreateDVLDLogo(128, 128);
+            picLogo.SizeMode = PictureBoxSizeMode.CenterImage;
+            picLogo.BackColor = Color.Transparent;
+
+            // Create the "DVLD System" text label
+            Label lblLogoText = new Label();
+            lblLogoText.Text = "DVLD System";
+            lblLogoText.Font = new Font("Segoe UI", 28, FontStyle.Bold);
+            lblLogoText.ForeColor = accentColor;
+            lblLogoText.BackColor = Color.Transparent;
+            lblLogoText.AutoSize = true;
+            lblLogoText.Location = new Point(
+                (centerPanel.Width - TextRenderer.MeasureText(lblLogoText.Text, lblLogoText.Font).Width) / 2,
+                230
+            );
+
+            // Subtitle text
+            Label lblSubtitle = new Label();
+            lblSubtitle.Text = "Driver & Vehicle Licensing Department";
+            lblSubtitle.Font = new Font("Segoe UI", 12, FontStyle.Regular);
+            lblSubtitle.ForeColor = Color.Gray;
+            lblSubtitle.BackColor = Color.Transparent;
+            lblSubtitle.AutoSize = true;
+            lblSubtitle.Location = new Point(
+                (centerPanel.Width - TextRenderer.MeasureText(lblSubtitle.Text, lblSubtitle.Font).Width) / 2,
+                280
+            );
+
+            // Add controls to center panel
+            centerPanel.Controls.Add(picLogo);
+            centerPanel.Controls.Add(lblLogoText);
+            centerPanel.Controls.Add(lblSubtitle);
+
+            // Add center panel to content
+            panelContent.Controls.Add(centerPanel);
+
+            // Handle resize to keep centered
+            panelContent.Resize += (s, e) =>
+            {
+                centerPanel.Location = new Point(
+                    (panelContent.Width - centerPanel.Width) / 2,
+                    (panelContent.Height - centerPanel.Height) / 2
+                );
+            };
+        }
+
+        // ========== NEW: CREATE DVLD LOGO BITMAP ==========
+        private Bitmap CreateDVLDLogo(int width, int height)
+        {
+            Bitmap bmp = new Bitmap(width, height);
+            using (Graphics g = Graphics.FromImage(bmp))
+            {
+                g.Clear(Color.Transparent);
+                g.SmoothingMode = SmoothingMode.AntiAlias;
+
+                // Outer circle (shield shape)
+                using (Pen pen = new Pen(accentColor, 3f))
+                {
+                    // Draw shield outline
+                    Point[] shieldPoints = new Point[]
+                    {
+                        new Point(width / 2, 10),
+                        new Point(width - 15, 30),
+                        new Point(width - 15, height / 2 + 10),
+                        new Point(width / 2, height - 20),
+                        new Point(15, height / 2 + 10),
+                        new Point(15, 30)
+                    };
+                    g.DrawPolygon(pen, shieldPoints);
+
+                    // Inner accent line
+                    using (Pen innerPen = new Pen(accentColor, 1.5f))
+                    {
+                        Point[] innerShield = new Point[]
+                        {
+                            new Point(width / 2, 18),
+                            new Point(width - 22, 35),
+                            new Point(width - 22, height / 2 + 5),
+                            new Point(width / 2, height - 28),
+                            new Point(22, height / 2 + 5),
+                            new Point(22, 35)
+                        };
+                        g.DrawPolygon(innerPen, innerShield);
+                    }
+
+                    // Car icon inside shield
+                    // Car body
+                    g.DrawRectangle(pen, width / 2 - 25, height / 2 - 5, 50, 20);
+                    // Car roof
+                    g.DrawLine(pen, width / 2 - 15, height / 2 - 5, width / 2 - 10, height / 2 - 15);
+                    g.DrawLine(pen, width / 2 - 10, height / 2 - 15, width / 2 + 10, height / 2 - 15);
+                    g.DrawLine(pen, width / 2 + 10, height / 2 - 15, width / 2 + 15, height / 2 - 5);
+                    // Wheels
+                    g.DrawEllipse(pen, width / 2 - 20, height / 2 + 10, 10, 10);
+                    g.DrawEllipse(pen, width / 2 + 10, height / 2 + 10, 10, 10);
+                    // Headlight
+                    g.FillEllipse(new SolidBrush(accentColor), width / 2 + 22, height / 2 - 2, 4, 4);
+                }
+
+                // DVLD letters at bottom of shield
+                using (Font font = new Font("Segoe UI", 10, FontStyle.Bold))
+                using (SolidBrush brush = new SolidBrush(accentColor))
+                {
+                    string text = "DVLD";
+                    SizeF textSize = g.MeasureString(text, font);
+                    g.DrawString(text, font, brush,
+                        (width - textSize.Width) / 2,
+                        height / 2 + 28);
+                }
+            }
+            return bmp;
         }
 
         private void ApplyDarkTheme()
@@ -436,7 +570,11 @@ namespace Front_End_Project
             managePeopleForm.ShowDialog();
         }
 
-        private void btnDrivers_Click(object sender, EventArgs e) { }
+        private void btnDrivers_Click(object sender, EventArgs e)
+        {
+            frmManageDrivers manageDriversForm = new frmManageDrivers();
+            manageDriversForm.ShowDialog();
+        }
 
         private void btnUsers_Click(object sender, EventArgs e)
         {

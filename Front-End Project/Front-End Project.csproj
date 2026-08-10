@@ -124,6 +124,12 @@
     <Compile Include="frmManageDetainedLicenses.Designer.cs">
       <DependentUpon>frmManageDetainedLicenses.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmManageDrivers .cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmManageDrivers .Designer.cs">
+      <DependentUpon>frmManageDrivers .cs</DependentUpon>
+    </Compile>
     <Compile Include="frmManageInternationalLicenseApplications.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -317,6 +323,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmManageDetainedLicenses.resx">
       <DependentUpon>frmManageDetainedLicenses.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmManageDrivers .resx">
+      <DependentUpon>frmManageDrivers .cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmManageInternationalLicenseApplications.resx">
       <DependentUpon>frmManageInternationalLicenseApplications.cs</DependentUpon>
